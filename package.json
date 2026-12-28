@@ -2,6 +2,7 @@
   "name": "arcadetab",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "A personal mini-game arcade that lives in your browser toolbar.",
   "type": "module",
   "scripts": {

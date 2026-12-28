@@ -120,3 +120,7 @@ Only `storage`. ArcadeTab has no host access, no content scripts, and makes no n
 - Gamepad support
 - Selectable colour themes
 - More languages for Typing Racer
+
+## Licence
+
+[MIT](LICENSE). The bundled fonts are under the SIL Open Font License, and Lucide icons are under the ISC licence.
