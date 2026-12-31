@@ -1,3 +1,4 @@
+import { C } from '../../theme';
 import type { RaiderKind } from './logic';
 
 export const SHIP = [
@@ -47,7 +48,7 @@ export const RAIDER_SPRITES: Record<RaiderKind, string[]> = {
 };
 
 export const PALETTE: Record<string, string> = {
-  w: '#F8FAFC', c: '#22D3EE', b: '#0E7490', y: '#FACC15', p: '#A855F7',
-  m: '#A855F7', M: '#6B21A8', l: '#F472B6', L: '#9D174D', a: '#FB923C', A: '#9A3412',
+  w: C.paper, c: C.tan, b: C.clay, y: C.paper, p: C.red,
+  m: C.sand, M: C.brown, l: '#D9534B', L: '#7A1D1A', a: C.clay, A: C.brown,
 };
-export const FLASH: Record<string, string> = Object.fromEntries(Object.keys(PALETTE).map((k) => [k, '#F8FAFC']));
+export const FLASH: Record<string, string> = Object.fromEntries(Object.keys(PALETTE).map((k) => [k, C.paper]));

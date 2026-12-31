@@ -5,6 +5,7 @@ import { CanvasStage, useCanvas } from '../shared/CanvasStage';
 import { Effects } from '../shared/particles';
 import type { GameProps } from '../shared/types';
 import { aimAccuracy, avgReactionMs, createAim, HEIGHT, isOver, ROUND_SECONDS, shoot, stepAim, WIDTH } from './logic';
+import { C } from '../../theme';
 
 export function AimTrainer({ difficulty, running, animations, onHud, onFinish }: GameProps) {
   const game = useRef(createAim(difficulty)).current;
@@ -12,14 +13,14 @@ export function AimTrainer({ difficulty, running, animations, onHud, onFinish }:
   const lastFrame = useRef(0);
 
   const { canvasRef, paint } = useCanvas((ctx) => {
-    ctx.fillStyle = '#0E0E18';
+    ctx.fillStyle = C.paper;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    ctx.fillStyle = '#181828';
+    ctx.fillStyle = '#E9DDCD';
     for (let x = 0; x <= WIDTH; x += 40) ctx.fillRect(x, 0, 1, HEIGHT);
     for (let y = 0; y <= HEIGHT; y += 40) ctx.fillRect(0, y, WIDTH, 1);
     if (!isOver(game)) {
       const { x, y, radius, bornAt, life } = game.target;
-      const rings: Array<[number, string]> = [[1, '#22D3EE'], [0.72, '#0B0B12'], [0.5, '#A855F7'], [0.2, '#FACC15']];
+      const rings: Array<[number, string]> = [[1, C.ink], [0.72, C.paper], [0.5, C.red], [0.2, C.paper]];
       for (const [scale, color] of rings) {
         ctx.fillStyle = color;
         ctx.beginPath();
@@ -27,7 +28,7 @@ export function AimTrainer({ difficulty, running, animations, onHud, onFinish }:
         ctx.fill();
       }
       // The outer arc drains as the target's time runs out.
-      ctx.strokeStyle = '#F8FAFC';
+      ctx.strokeStyle = C.red;
       ctx.lineWidth = 3;
       ctx.beginPath();
       const left = Math.max(0, 1 - (game.time - bornAt) / life);
@@ -42,8 +43,8 @@ export function AimTrainer({ difficulty, running, animations, onHud, onFinish }:
     const lag = Math.min(0.05, (performance.now() - lastFrame.current) / 1000);
     const { hit, points } = shoot(game, x, y, lag);
     audio.play(hit ? 'match' : 'error');
-    if (hit) effects.burst(x, y, '#22D3EE', 12, 190);
-    effects.label(x, y - 12, hit ? `+${points}` : 'MISS', hit ? '#FACC15' : '#FB7185');
+    if (hit) effects.burst(x, y, C.red, 12, 190);
+    effects.label(x, y - 12, hit ? `+${points}` : 'MISS', hit ? C.brown : C.red);
   };
 
   useGameLoop((dt) => {

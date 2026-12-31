@@ -214,13 +214,13 @@ const scenarios = {
     await phase(page, 'playing');
     let n = 0;
     while (await page.$('.play[data-phase="playing"]')) {
-      // Find the target the way a player does: by its yellow centre on the canvas.
+      // Find the target the way a player does: by its black ring on the canvas.
       const at = await page.evaluate(() => {
         const c = document.querySelector('canvas');
         if (!c) return null;
         const { data } = c.getContext('2d').getImageData(0, 0, c.width, c.height);
         let sx = 0, sy = 0, k = 0;
-        for (let i = 0; i < data.length; i += 16) if (data[i] === 0xfa && data[i + 1] === 0xcc && data[i + 2] === 0x15) { const p = i / 4; const y = Math.floor(p / c.width); sx += p - y * c.width; sy += y; k++; }
+        for (let i = 0; i < data.length; i += 16) if (data[i] === 0x17 && data[i + 1] === 0x16 && data[i + 2] === 0x15) { const p = i / 4; const y = Math.floor(p / c.width); sx += p - y * c.width; sy += y; k++; }
         const b = c.getBoundingClientRect();
         return k > 15 ? { x: b.left + (sx / k / c.width) * b.width, y: b.top + (sy / k / c.height) * b.height, l: b.left, t: b.top } : null;
       });

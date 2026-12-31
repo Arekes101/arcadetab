@@ -44,8 +44,8 @@ export function Statistics() {
         <StatTile label="Best accuracy" value={accuracy === null ? '–' : `${accuracy}%`} note="Typing or aim" />
       </div>
       <div className="chart-grid">
-        <Panel title="Games per day"><BarChart data={series('games')} unit="games" tone="violet" label={`Games played on each of the last ${DAYS} days`} /></Panel>
-        <Panel title="XP per day"><BarChart data={series('xp')} unit="XP" tone="cyan" label={`XP earned on each of the last ${DAYS} days`} /></Panel>
+        <Panel title="Games per day"><BarChart data={series('games')} unit="games" tone="ink" label={`Games played on each of the last ${DAYS} days`} /></Panel>
+        <Panel title="XP per day"><BarChart data={series('xp')} unit="XP" tone="accent" label={`XP earned on each of the last ${DAYS} days`} /></Panel>
         <Panel title="Recent typing speed">
           {recentWpm.length === 0 ? (
             <EmptyState title="No races yet">Your last 20 Typing Racer results will be plotted here.</EmptyState>

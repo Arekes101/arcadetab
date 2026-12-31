@@ -7,18 +7,18 @@ import type { GameProps } from '../shared/types';
 import { BOARDS, deal, memoryScore } from './logic';
 
 const SYMBOLS = [
-  { name: 'anchor', Icon: Anchor, color: '#38BDF8' },
-  { name: 'bell', Icon: Bell, color: '#FACC15' },
-  { name: 'bomb', Icon: Bomb, color: '#CBD5E1' },
-  { name: 'crown', Icon: Crown, color: '#FBBF24' },
-  { name: 'flame', Icon: Flame, color: '#FB923C' },
-  { name: 'gem', Icon: Gem, color: '#22D3EE' },
-  { name: 'heart', Icon: Heart, color: '#FB7185' },
-  { name: 'key', Icon: Key, color: '#FDE68A' },
-  { name: 'leaf', Icon: Leaf, color: '#4ADE80' },
-  { name: 'moon', Icon: Moon, color: '#A5B4FC' },
-  { name: 'star', Icon: Star, color: '#F472B6' },
-  { name: 'bolt', Icon: Zap, color: '#C084FC' },
+  { name: 'anchor', Icon: Anchor },
+  { name: 'bell', Icon: Bell },
+  { name: 'bomb', Icon: Bomb },
+  { name: 'crown', Icon: Crown },
+  { name: 'flame', Icon: Flame },
+  { name: 'gem', Icon: Gem },
+  { name: 'heart', Icon: Heart },
+  { name: 'key', Icon: Key },
+  { name: 'leaf', Icon: Leaf },
+  { name: 'moon', Icon: Moon },
+  { name: 'star', Icon: Star },
+  { name: 'bolt', Icon: Zap },
 ];
 const HIDE_AFTER = 0.75;
 
@@ -104,7 +104,7 @@ export function MemoryMatch({ difficulty, running, onHud, onFinish }: GameProps)
   return (
     <div className="memory-board" ref={board} style={{ '--columns': columns, '--rows': cards.length / columns } as React.CSSProperties}>
       {cards.map((symbolIndex, index) => {
-        const { name, Icon, color } = SYMBOLS[symbolIndex]!;
+        const { name, Icon } = SYMBOLS[symbolIndex]!;
         const isMatched = matched.has(index);
         const faceUp = isMatched || open.includes(index);
         return (
@@ -120,7 +120,7 @@ export function MemoryMatch({ difficulty, running, onHud, onFinish }: GameProps)
               <span className="memory-face memory-back" aria-hidden="true" />
               <span className="memory-face memory-front" aria-hidden="true">
                 {/* Hidden symbols stay out of the DOM until the card is turned. */}
-                {faceUp && <Icon color={color} fill={color} fillOpacity={0.2} strokeWidth={2} />}
+                {faceUp && <Icon fill="currentColor" fillOpacity={0.12} strokeWidth={2} />}
               </span>
             </span>
           </button>
