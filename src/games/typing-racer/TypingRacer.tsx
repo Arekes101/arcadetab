@@ -7,6 +7,7 @@ import { CanvasStage, useCanvas } from '../shared/CanvasStage';
 import { drawSprite } from '../shared/sprites';
 import type { GameProps } from '../shared/types';
 import { accuracy, correctChars, createPassage, createTyping, isComplete, PACE_WPM, typeKey, wpm } from './logic';
+import { C } from '../../theme';
 
 const WIDTH = 720;
 const HEIGHT = 130;
@@ -18,8 +19,8 @@ const RACER = [
   '.kKk....kKk...',
   '..k......k....',
 ];
-const COLORS = { w: '#F8FAFC', c: '#22D3EE', p: '#A855F7', P: '#6B21A8', y: '#FACC15', k: '#94A3B8', K: '#0B0B12' };
-const PACER = { ...COLORS, p: '#475569', P: '#334155', c: '#94A3B8', w: '#94A3B8', y: '#94A3B8' };
+const COLORS = { w: C.paper, c: C.sand, p: C.red, P: C.ink, y: C.paper, k: C.clay, K: C.ink };
+const PACER = { ...COLORS, p: C.brown, P: C.ink, c: C.sand, w: C.clay, y: C.sand };
 
 type Mark = 'ok' | 'bad' | 'next' | 'todo';
 const Word = memo(function Word({ chars, marks }: { chars: string; marks: string }) {
@@ -52,26 +53,26 @@ export function TypingRacer({ difficulty, running, animations, onHud, onFinish }
   }, [race]);
 
   const { canvasRef, paint } = useCanvas((ctx) => {
-    ctx.fillStyle = '#0E0E18';
+    ctx.fillStyle = C.paper;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
     const start = 50;
     const finish = WIDTH - 60;
-    ctx.fillStyle = '#1C1C2E';
+    ctx.fillStyle = C.sand;
     ctx.fillRect(0, 14, WIDTH, 102);
     const scroll = animations ? (clock.seconds * wpm(race, clock.seconds) * 3) % 40 : 0;
-    ctx.fillStyle = '#3B3B58';
+    ctx.fillStyle = C.paper;
     for (let x = -scroll; x < WIDTH; x += 40) ctx.fillRect(x, 64, 20, 3);
     for (let i = 0; i < 17; i++) {
-      ctx.fillStyle = i % 2 ? '#F8FAFC' : '#0B0B12';
+      ctx.fillStyle = i % 2 ? C.paper : C.ink;
       ctx.fillRect(finish + 24, 14 + i * 6, 6, 6);
-      ctx.fillStyle = i % 2 ? '#0B0B12' : '#F8FAFC';
+      ctx.fillStyle = i % 2 ? C.ink : C.paper;
       ctx.fillRect(finish + 30, 14 + i * 6, 6, 6);
     }
     const lane = (progress: number) => start + Math.min(1, progress) * (finish - start);
     const pacerX = lane((clock.seconds * pace * 5) / 60 / race.text.length);
     drawSprite(ctx, RACER, PACER, pacerX, 40, 4);
     drawSprite(ctx, RACER, COLORS, lane(correctChars(race) / race.text.length), 92, 4);
-    ctx.fillStyle = '#A3A3BD';
+    ctx.fillStyle = C.brown;
     ctx.font = '600 12px "Chakra Petch", sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(`Pace car: ${pace} WPM`, 8, 11);

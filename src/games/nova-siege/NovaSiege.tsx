@@ -9,11 +9,12 @@ import { drawSprite } from '../shared/sprites';
 import type { GameProps } from '../shared/types';
 import { createNova, HEIGHT, PLAYER_Y, stepNova, WIDTH } from './logic';
 import { FLASH, PALETTE, RAIDER_SPRITES, SHIP } from './sprites';
+import { C } from '../../theme';
 
 const LEFT = ['ArrowLeft', 'KeyA'];
 const RIGHT = ['ArrowRight', 'KeyD'];
 const FIRE = ['Space', 'ArrowUp', 'KeyW'];
-const DEBRIS = { mote: '#A855F7', lancer: '#F472B6', warden: '#FB923C' };
+const DEBRIS = { mote: C.sand, lancer: '#D9534B', warden: C.clay };
 
 const starRng = seededRng(7);
 const STARS = Array.from({ length: 70 }, () => ({
@@ -29,10 +30,10 @@ export function NovaSiege({ difficulty, running, animations, onHud, onFinish }: 
   const held = useHeldKeys([...LEFT, ...RIGHT, ...FIRE], running);
 
   const { canvasRef, paint } = useCanvas((ctx) => {
-    ctx.fillStyle = '#08080F';
+    ctx.fillStyle = C.ink;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
     for (const s of STARS) {
-      ctx.fillStyle = s.depth > 0.75 ? '#64748B' : '#2B2B44';
+      ctx.fillStyle = s.depth > 0.75 ? C.brown : '#3A3430';
       const drift = animations ? view.time * 40 * s.depth : 0;
       ctx.fillRect(s.x, Math.floor((s.y + drift) % HEIGHT), s.depth > 0.75 ? 2 : 1, 2);
     }
@@ -40,9 +41,9 @@ export function NovaSiege({ difficulty, running, animations, onHud, onFinish }: 
     if (view.shake > 0) ctx.translate((Math.random() - 0.5) * 10 * view.shake, (Math.random() - 0.5) * 10 * view.shake);
 
     for (const c of game.cells) {
-      ctx.fillStyle = c.kind === 'triple' ? '#FACC15' : '#22D3EE';
+      ctx.fillStyle = C.paper;
       ctx.fillRect(c.x - 9, c.y - 9, 18, 18);
-      ctx.fillStyle = '#0B0B12';
+      ctx.fillStyle = C.ink;
       ctx.font = '10px "Press Start 2P", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(c.kind === 'triple' ? '3' : 'S', c.x + 1, c.y + 5);
@@ -50,9 +51,9 @@ export function NovaSiege({ difficulty, running, animations, onHud, onFinish }: 
     for (const r of game.raiders) {
       drawSprite(ctx, RAIDER_SPRITES[r.kind], r.flash > 0 ? FLASH : PALETTE, r.x, r.y, r.kind === 'mote' ? 4 : 3);
     }
-    ctx.fillStyle = '#22D3EE';
+    ctx.fillStyle = C.tan;
     for (const s of game.shots) ctx.fillRect(Math.round(s.x) - 2, Math.round(s.y) - 8, 4, 14);
-    ctx.fillStyle = '#FB7185';
+    ctx.fillStyle = '#F0655C';
     for (const b of game.bolts) ctx.fillRect(Math.round(b.x) - 4, Math.round(b.y) - 4, 8, 8);
 
     const { player } = game;
@@ -60,7 +61,7 @@ export function NovaSiege({ difficulty, running, animations, onHud, onFinish }: 
     if (!game.over && !blink) {
       drawSprite(ctx, SHIP, PALETTE, player.x, PLAYER_Y, 4);
       if (player.shield) {
-        ctx.strokeStyle = '#22D3EE';
+        ctx.strokeStyle = C.tan;
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(player.x, PLAYER_Y, 27, 0, Math.PI * 2);
@@ -71,7 +72,7 @@ export function NovaSiege({ difficulty, running, animations, onHud, onFinish }: 
     ctx.restore();
 
     if (view.banner > 0) {
-      ctx.fillStyle = '#F8FAFC';
+      ctx.fillStyle = C.paper;
       ctx.font = '20px "Press Start 2P", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`WAVE ${game.wave}`, WIDTH / 2, HEIGHT / 2 + 60);
@@ -92,10 +93,10 @@ export function NovaSiege({ difficulty, running, animations, onHud, onFinish }: 
       else if (e.type === 'kill') {
         audio.play('boom');
         effects.burst(e.x, e.y, DEBRIS[e.kind!], 12, 170);
-        effects.label(e.x, e.y, `+${e.points}`, '#F8FAFC');
+        effects.label(e.x, e.y, `+${e.points}`, C.paper);
       } else {
         audio.play('hurt');
-        effects.burst(e.x, e.y, '#22D3EE', 26, 240);
+        effects.burst(e.x, e.y, C.tan, 26, 240);
         if (animations) view.shake = 1;
       }
     }

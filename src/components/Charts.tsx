@@ -29,7 +29,7 @@ const Axis = ({ max }: { max: number }) => (
 );
 
 /** One series per chart, so the panel title names it and no legend is needed. */
-export function BarChart({ data, unit, tone, label }: { data: Datum[]; unit: string; tone: 'violet' | 'cyan'; label: string }) {
+export function BarChart({ data, unit, tone, label }: { data: Datum[]; unit: string; tone: 'ink' | 'accent'; label: string }) {
   const [active, setActive] = useState<number | null>(null);
   const max = niceMax(Math.max(...data.map((d) => d.value)));
   return (
